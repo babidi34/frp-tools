@@ -81,6 +81,10 @@ echo "FRP Server installé avec succès."
 # Générer un token sécurisé
 TOKEN=$(openssl rand -hex 16)
 
+# Demander la plage de ports
+read -p "Entrez la plage de ports autorisés (par défaut : 6000-6100) : " ALLOW_PORTS
+ALLOW_PORTS=${ALLOW_PORTS:-6000-6100}
+
 # Configurer le fichier de configuration
 CONFIG_PATH="/etc/frp/frps.ini"
 echo "Création du fichier de configuration pour FRP Server à $CONFIG_PATH..."
@@ -93,6 +97,7 @@ dashboard_user = admin
 dashboard_pwd = password
 log_file = /var/log/frps.log
 log_level = info
+allow_ports = $ALLOW_PORTS
 EOL
 if [[ $? -ne 0 ]]; then
     echo "Erreur lors de la création du fichier de configuration."
@@ -150,7 +155,8 @@ fi
 # Récupérer l'IP publique
 PUBLIC_IP=$(curl -s ifconfig.me)
 
-# Afficher le token et l'IP publique
+# Afficher le token, la plage de ports et l'IP publique
 echo "Configuration terminée avec succès."
 echo "Token sécurisé : $TOKEN"
+echo "Plage de ports autorisés : $ALLOW_PORTS"
 echo "Adresse IP publique : $PUBLIC_IP"

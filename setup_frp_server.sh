@@ -104,6 +104,7 @@ if [[ $? -ne 0 ]]; then
     exit 1
 fi
 
+sudo chmod 600 $CONFIG_PATH
 echo "Fichier de configuration généré : $CONFIG_PATH"
 cat $CONFIG_PATH
 
